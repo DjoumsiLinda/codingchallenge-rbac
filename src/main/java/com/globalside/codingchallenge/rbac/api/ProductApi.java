@@ -11,18 +11,18 @@ import org.springframework.web.bind.annotation.RequestBody;
 import java.util.List;
 
 public interface ProductApi {
-    @GetMapping("/products")
+    @GetMapping("/getAllProducts")
     List<ProductDto> getAllProducts();
 
-    @GetMapping("/products/{id}")
+    @GetMapping("/getProductById/{id}")
     ProductDto getProductById(@PathVariable("id") Integer id);
 
-    @PostMapping("/products")
+    @PostMapping("/createProduct")
     ProductDto createProduct(@RequestBody ProductDto productDto);
 
-    @PutMapping("/products/{id}")
+    @PutMapping("/updateProduct/{id}")
     ProductDto updateProduct(@PathVariable("id") Integer id, @RequestBody ProductDto productDto);
 
-    @DeleteMapping("/products/{id}")
+    @DeleteMapping("/deleteProductById/{id}")
     void deleteProduct(@PathVariable("id") Integer id);
 }
